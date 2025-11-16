@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Movie Card</title>
+  <style>
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #cardContainer {
+      text-align: center;
+    }
+    #card {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      text-align: left;
+    }
+    #card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    #card h2, #card p {
+      margin: 10px 0;
+    }
+    .multiline {
+      white-space: pre-line;
+    }
+    #downloadBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="cardContainer">
+    <div id="card">
+      <p>Loading...</p>
+    </div>
+    <button id="downloadBtn">Download Card</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    "use strict";
+
+    const apiKey = "74ef720ef08bafdd5d54b864a86e51df";
+    const urlParams = new URLSearchParams(window.location.search);
+    const movieId = urlParams.get("id");
+    const type = urlParams.get("type") || "movie";
+
+    async function fetchCardData() {
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/${type}/${movieId}?api_key=${apiKey}&append_to_response=credits`);
+            const data = await res.json();
+
+            if (!data || data.success === false) {
+                document.getElementById("card").innerHTML = "<p>Movie/Series not found.</p>";
+                return;
+            }
+
+            const title = data.title || data.name || "N/A";
+            const rating = data.vote_average ? data.vote_average.toFixed(1) : "N/A";
+            const poster = data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : "https://via.placeholder.com/500x750";
+
+            const castArr = (data.credits?.cast || []).slice(0, 5).map(actor => `${actor.name} as ${actor.character || "Unknown"}`);
+            const crewData = data.credits?.crew || [];
+            const directors = crewData.filter(c => c.job === "Director").map(p => p.name);
+            const writers = crewData.filter(c => c.job === "Writer" || c.department === "Writing").map(p => p.name);
+
+            const castText = castArr.length ? castArr.join('\n') : "No cast info available";
+            const crewText = `Director(s):\n${directors.join('\n') || "N/A"}\n\nWriter(s):\n${writers.join('\n') || "N/A"}`;
+
+            const timesWatched = localStorage.getItem(`watched_${movieId}`) || 0;
+
+            const cardHtml = `
+              <img src="${poster}" alt="Poster" />
+              <h2>${title}</h2>
+              <p><strong>Rating:</strong> ⭐ ${rating}</p>
+              <p class="multiline"><strong>Cast:</strong>\n${castText}</p>
+              <p class="multiline"><strong>Crew:</strong>\n${crewText}</p>
+              <p><strong>Number of Times Watched:</strong> ${timesWatched}</p>
+            `;
+
+            document.getElementById("card").innerHTML = cardHtml;
+
+        } catch (err) {
+            console.error("Error loading card data", err);
+            document.getElementById("card").innerHTML = "<p>Error loading movie data.</p>";
+        }
+    }
+
+    fetchCardData();
+
+    document.getElementById("downloadBtn").addEventListener("click", function () {
+        const card = document.getElementById("card");
+        html2canvas(card, { backgroundColor: null, scale: 2 }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "movie-card.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Ruda:wght@400;600;700&display=swap");
+
+:root
+{
+	--primary-color: #17202a;
+	--secondary-color: #273746;
+	--light-gray-color: #ddd;
+	--white-color: #fff;
+	--greent-color: #28b463;
+	--brown-color: #b1060f;
+}
+
+html
+{
+	scroll-behaviour: smooth;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.label
+{
+	background: var(--secondary-color);
+	color: var(--light-gray-color);
+	padding: 0.5rem;
+	border-left: 7px var(--brown-color) solid;
+	margin-bottom: 20px;
+}
+
+.container
+{
+	max-width: 1440px;
+	margin: 0 auto;
+	/* padding: 0 1rem; */
+	display: flex;
+    	flex-direction: column;
+    	align-items: center;
+}
+
+.menus
+{
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 10;
+	padding: 1rem 0;
+	background: var(--primary-color);
+	border-radius: 10px;
+}
+
+nav
+{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 1rem;
+}
+
+nav a
+{
+	text-decoration: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.logo
+{
+	display: flex;
+	align-items: center;
+}
+
+.logo h1
+{
+	margin-left: 0.3rem;
+	font-size: 3rem;
+	color: var(--white-color);
+}
+
+nav ul
+{
+	display: flex;
+	align-items: center;
+	list-style-type: none;
+}
+
+nav ul li a
+{
+	color: var(--light-gray-color);
+	text-decoration: none;
+	padding: 0.4rem 1rem;
+	border-radius: 2px;
+	font-size: 1.1rem;
+}
+
+#form input
+{
+	width: 650px;
+	outline: none;
+	border: none;
+	border-radius: 20px;
+	padding: 0.5rem 1.5rem;
+	font-family: inherit;
+	background: var(--light-gray-color)
+}
+
+body {
+    /* display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; */
+    background: black;
+    overflow-x: hidden;
+    /* position: relative; */
+}
+
+.slider-section {
+    position: relative;
+    margin-top: 5%;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    padding-top: 20px;
+}
+
+
+
+/* Background Image */
+.background-image {
+    position: absolute;
+    top: 0%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: blur(10px);
+    transition: background-image 1s ease-in-out;
+    z-index: -1;
+}
+
+/* Slider Wrapper */
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Slider Container */
+.slider-content {
+    height: 75vh;
+    width: 70vw;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Movie Slide */
+.slide {
+    opacity: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease-in-out;
+}
+
+
+/* Active Slide */
+.slide.active {
+    opacity: 1;
+}
+
+/* Movie Poster */
+.movie-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Movie Details */
+.movie-details {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* Movie Title */
+.movie-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Description */
+.movie-description {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+/* Genre Box */
+.genre {
+    background: yellow;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Release Year */
+.release-year {
+    background: green;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    padding: 15px 20px;
+    font-size: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.left-arrow { left: 150px; }
+.right-arrow { right: 150px; }
+
+.arrow:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+
+/* Theatre Section Title */
+.label {
+    background: var(--secondary-color);
+    color: var(--light-gray-color);
+    padding: 0.5rem;
+    border-left: 7px var(--brown-color) solid;
+    margin-bottom: 20px;
+    text-align: left; /* Aligns the title to the left */
+    width: 100%; /* Ensures it spans the full width */
+}
+
+/* THEATRE SECTION */
+.theatre-content {
+    background: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Theatre Movie List */
+.theatre-content .movies {
+    display: inline-block;
+    max-width: 400px;
+}
+
+.theatre-content img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Theatre Movie Cards Section */
+.cards {
+    display: flex;
+    flex-direction: row; /* Ensures horizontal alignment */
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto; /* Enables horizontal scrolling */
+    white-space: nowrap;
+    gap: 10px; /* Space between cards */
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+.cards::-webkit-scrollbar {
+    height: 8px; /* Visible horizontal scrollbar */
+}
+
+.cards::-webkit-scrollbar-track {
+    background: #2c3e50;
+    border-radius: 10px;
+}
+
+.cards::-webkit-scrollbar-thumb {
+    background: #b1060f; /* Scrollbar color */
+    border-radius: 10px;
+}
+
+/* Movie Cards */
+.cards .card {
+    min-width: 170px;
+    max-width: 200px;
+    min-height: 250px;
+    overflow: hidden;
+    background: var(--secondary-color);
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cards .card:hover {
+    transform: scale(1.05);
+}
+
+/* Movie Images */
+.cards .card img {
+    width: 100%;
+    height: 75%;
+    border-radius: 10px 10px 0 0;
+    object-fit: cover;
+}
+
+/* Movie Content */
+.cards .card .content {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+/* Title, Genre, Rating */
+.cards .card .content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.cards .card .content p {
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+/* Rating */
+.cards .card .content .rating {
+    color: gold;
+    font-weight: bold;
+}
+
+::-webkit-scrollbar {
+	display: none;
+}
+
+/* OTT Releases Section */
+.ott-content {
+    background: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+
+/* OTT Movie Cards Layout */
+.ott-cards {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 10px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+.ott-cards::-webkit-scrollbar {
+    height: 8px;
+}
+
+.ott-cards::-webkit-scrollbar-track {
+    background: #2c3e50;
+    border-radius: 10px;
+}
+
+.ott-cards::-webkit-scrollbar-thumb {
+    background: #b1060f;
+    border-radius: 10px;
+}
+
+/* OTT Movie Cards */
+.ott-cards .ott-card {
+    min-width: 170px;
+    max-width: 200px;
+    min-height: 250px;
+    overflow: hidden;
+    background: var(--secondary-color);
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.ott-cards .ott-card:hover {
+    transform: scale(1.05);
+}
+
+/* OTT Movie Images */
+.ott-cards .ott-card img {
+    width: 100%;
+    height: 75%;
+    border-radius: 10px 10px 0 0;
+    object-fit: cover;
+}
+
+/* OTT Movie Content */
+.ott-cards .ott-card .content {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+/* Title, Genre, Rating */
+.ott-cards .ott-card .content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.ott-cards .ott-card .content p {
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+/* Rating */
+.ott-cards .ott-card .content .rating {
+    color: gold;
+    font-weight: bold;
+}
+
+/* Dropdown Styling */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    color: var(--light-gray-color);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--secondary-color);
+    min-width: 180px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.dropdown-content li {
+    list-style: none;
+}
+
+.dropdown-content a {
+    color: var(--white-color);
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--brown-color);
+    border-radius: 5px;
+}
+
+/* Hide dropdown by default */
+.dropdown .dropdown-content {
+    display: none;
+}
+
+/* Show dropdown when parent .dropdown is clicked */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+
+/* Movies Section */
+.movies-container {
+    background: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+    position: relative;
+}
+
+/* Scroll Buttons */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.scroll-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+#left-popular-btn { left: 5px; }
+#right-popular-btn { right: 5px; }
+#left-upcoming-btn { left: 5px; }
+#right-upcoming-btn { right: 5px; }
+
+/* Movie Cards Wrapper (Horizontal Scroll) */
+.movies-wrapper {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 15px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+/* Hide Scrollbar */
+.movies-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+
+.movies-wrapper::-webkit-scrollbar-thumb {
+    background: #b1060f;
+    border-radius: 10px;
+}
+
+/* Movie Card */
+.movie-card {
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 350px;
+    background: var(--primary-color);
+    text-align: center;
+    border-radius: 12px;
+    display: inline-block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+}
+
+/* Movie Poster */
+.movie-card img {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px 12px 0 0;
+    object-fit: cover;
+}
+
+/* Movie Info */
+.movie-card .content {
+    padding: 10px;
+    color: white;
+}
+
+.movie-card .content h4 {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.movie-card .content p {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin: 5px 0;
+}
+
+
+
+/* Movies Section */
+.movies-container {
+    background: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+    position: relative;
+}
+
+/* Scroll Buttons */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.scroll-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+#left-popular-btn { left: 5px; }
+#right-popular-btn { right: 5px; }
+#left-upcoming-btn { left: 5px; }
+#right-upcoming-btn { right: 5px; }
+
+/* Horizontal Movie Wrapper */
+.movies-wrapper {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 15px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+/* Movie Card */
+.movie-card {
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 350px;
+    background: var(--primary-color);
+    text-align: center;
+    border-radius: 12px;
+    display: inline-block;
+    transition: transform 0.3s ease-in-out;
+}
+
+
+
+/* Profile Section */
+.profile-container {
+    background: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Form Container */
+.form-container {
+    background: var(--primary-color);
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-container h3 {
+    color: var(--white-color);
+    margin-bottom: 10px;
+}
+
+.form-container input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+}
+
+.form-container button {
+    background: var(--brown-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: var(--greent-color);
+}
+
+/* User Info */
+#user-info {
+    background: var(--primary-color);
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#user-info h3 {
+    color: var(--white-color);
+    margin-bottom: 10px;
+}
+
+#sign-out-btn {
+    background: var(--brown-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+#sign-out-btn:hover {
+    background: var(--greent-color);
+}
+
+/* Hide Elements */
+.hidden {
+    display: none;
+}
+
+/* Search Results */
+.search-content {
+    margin-top: 100px;
+}
+
+/* Category Headers */
+.search-category {
+    margin-bottom: 30px;
+}
+
+.search-category h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* Grid Container */
+.search-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Rows (Ensuring 5 per row with spacing) */
+.search-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 cards per row */
+    gap: 20px; /* Space between cards */
+    justify-content: center;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+
+/* Movie Cards */
+.search-card {
+    width: 230px; /* Increase from 180px (adjust as needed) */
+    height: 420px; /* Increase from 350px (adjust as needed) */
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    background-color: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px; /* Increase padding */
+    transition: transform 0.3s ease;
+}
+.search-card:hover {
+    transform: scale(1.05);
+}
+
+.search-card img {
+    width: 100%;
+    height: 65%; /* Adjust to fit proportionally */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.search-info {
+    width: 100%;
+    text-align: center;
+    color: white;
+    padding: 8px; /* Increased padding */
+}
+
+.search-info h4 {
+    font-size: 18px; /* Increase from 16px */
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.search-info p {
+    font-size: 14px; /* Increase from 12px */
+    margin: 3px 0;
+}
+
+/* Empty Cards (Keeping Layout Even) */
+.empty-card {
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* Apply styles only to movies.html */
+#movies-page .movies-section {
+    margin-top: 20px; /* Space between navbar and movies grid */
+    text-align: center;
+}
+
+#movies-page .movies-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 columns per row */
+    grid-template-rows: repeat(8, auto);  /* 8 rows */
+    gap: 15px; /* Space between cards */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    max-width: 90%;
+    margin: 0 auto; /* Center the grid */
+}
+
+#movies-page .movie-card {
+    background: #1c1c1c; /* Dark background similar to the example */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+#movies-page .movie-card:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+#movies-page .movie-card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #fff; /* White border below the image */
+}
+
+#movies-page .movie-card .content {
+    padding: 10px;
+    color: white; /* White text for visibility */
+}
+
+#movies-page .movie-card h4 {
+    font-size: 1.2rem;
+    margin: 5px 0;
+}
+
+#movies-page .movie-card p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+}
+
+#movies-page .movie-card .rating {
+    font-size: 1rem;
+    font-weight: bold;
+    color: gold;
+}
+
+#movies-page .pagination {
+    margin-top: 20px;
+}
+
+#movies-page .pagination button {
+    background-color: #ffcc00;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+#movies-page .pagination button:hover {
+    background-color: #ff9900;
+}
+
+/* Apply styles only to movies.html */
+#movies-page {
+    color: white; /* Make all text white */
+}
+
+/* Ensure all text inside movies section is white */
+#movies-page .movies-section,
+#movies-page .movies-grid,
+#movies-page .movie-card,
+#movies-page .movie-card .content,
+#movies-page .pagination {
+    color: white;
+}
+
+/* Override any unwanted text color settings */
+#movies-page .movie-card h4,
+#movies-page .movie-card p {
+    color: white !important;
+}
+
+/* Ensure navigation menu, lists, and other elements in movies.html are also white */
+#movies-page nav,
+#movies-page .menu,
+#movies-page .lists-box {
+    color: white;
+}
+
+/* Fix links appearing in different colors */
+#movies-page a {
+    color: white;
+    text-decoration: none; /* Optional: Remove underline */
+}
+
+/* Hover effects for links */
+#movies-page a:hover {
+    color: #ffcc00; /* Optional: Yellow highlight on hover */
+}
+
+/* Pagination Button Text */
+#movies-page .pagination button {
+    color: white; /* Keep text black for contrast */
+}
+
+/* Apply styles only to series.html */
+#series-page {
+    color: white;
+    text-align: center;
+    padding-top: 80px; /* Space between navbar and first row */
+}
+
+/* Centering the Series Grid */
+#series-page .series-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 columns */
+    grid-template-rows: repeat(8, auto);  /* 8 rows */
+    gap: 20px; /* Space between cards */
+    justify-content: center;
+    max-width: 90%;
+    margin: 0 auto; /* Centering the grid */
+    padding: 20px 0; /* Extra padding for spacing */
+}
+
+/* Series Card Styling */
+#series-page .series-card {
+    background-color: #1c1c1c; /* Dark background */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 10px;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.2); /* Soft shadow */
+    width: 100%;
+    max-width: 250px; /* Prevents stretching */
+}
+
+/* Hover Effect */
+#series-page .series-card:hover {
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Series Card Image */
+#series-page .series-card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #fff; /* White border below the image */
+    border-radius: 5px;
+}
+
+/* Series Details */
+#series-page .series-card h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    margin: 10px 0 5px;
+}
+
+#series-page .series-card p {
+    color: white !important;
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+/* Rating Star */
+#series-page .series-card .rating {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffcc00; /* Yellow Star */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pagination Controls */
+#series-page .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#series-page .pagination button {
+    background-color: #ffcc00;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#series-page .pagination button:hover {
+    background-color: #e6b800;
+}
+
+/* Ensure styles apply only to details.html */
+#details-page {
+    margin-top: 80px;  /* Adjust this value as needed */
+    padding: 20px;
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Container for movie details */
+#details-page .details-container {
+    display: flex;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Movie Image Section */
+#details-page .movie-image {
+    flex: 1;
+    max-width: 300px;
+}
+
+#details-page .movie-image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Movie Info Section */
+#details-page .movie-info {
+    flex: 2;
+    padding-left: 20px;
+}
+
+#details-page .movie-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Movie Details (Genre, Release Date, etc.) */
+#details-page .movie-meta {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Watched, Favorite, List Icons */
+#details-page .movie-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#details-page .movie-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: white;
+}
+
+#details-page .watched.active {
+    color: green; /* Change eye icon color when watched */
+}
+
+#details-page .favorite.active {
+    color: yellow; /* Change like icon color when favorited */
+}
+
+/* Add to List Dropdown */
+#details-page .add-to-list {
+    position: relative;
+}
+
+#details-page .add-to-list button {
+    background-color: #333;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+#details-page .add-to-list ul {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: #222;
+    list-style: none;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+}
+
+#details-page .add-to-list:hover ul {
+    display: block;
+}
+
+/* Personal Rating and Opinion Section */
+#details-page .personal-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #222;
+    border-radius: 10px;
+}
+
+#details-page .rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#details-page .rating input {
+    width: 50px;
+    text-align: center;
+}
+
+/* Comment Section */
+#details-page .comments {
+    margin-top: 20px;
+}
+
+#details-page .comments textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Button for Generating Movie Card */
+#details-page .generate-card {
+    margin-top: 15px;
+    padding: 10px;
+    background: #ff9800;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}

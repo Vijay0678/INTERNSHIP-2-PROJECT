@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Series - CineWorld</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body id="series-page">
+
+    <!-- Navigation Menu (Kept As It Is) -->
+    <div class="menus">
+        <div class="container">
+            <nav>
+                <a href="index.html">
+                    <div class="logo">
+                        <h1>CineWorld</h1>
+                    </div>
+                </a>
+                <form id="form"  action="search.html">
+                    <input type="text" placeholder="Search..." id="search-input" name="query">    
+                </form>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Lists</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#">Create List</a></li>
+                            <li><a href="#">Public Lists</a></li>
+                            <li><a href="#">Private Lists</a></li>
+			    <li><a href="#">Show Lists</a></li>
+			    <li><a href="#">Watch List</a></li>
+			    <li><a href="#">Watched List</a></li>
+			    <li><a href="#">Favourite List</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+
+    <!-- ✅ TV Series Grid Section -->
+    <section class="series-grid" id="series-container">
+        <!-- TV Series will be loaded here dynamically -->
+    </section>
+
+    <!-- ✅ Pagination Controls -->
+    <div class="pagination">
+        <button id="prevPage">Previous</button>
+        <span id="pageNumber">Page 1</span>
+        <button id="nextPage">Next</button>
+    </div>
+
+    <script src="series.js"></script>
+</body>
+</html>

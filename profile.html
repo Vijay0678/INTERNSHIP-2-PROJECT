@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CineWorld</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="menus">
+        <div class="container">
+            <nav>
+                <a href="index.html">
+                    <div class="logo">
+                        <h1>CineWorld</h1>
+                    </div>
+                </a>
+                <form id="form"  action="search.html">
+                    <input type="text" placeholder="Search..." id="search-input" name="query">    
+                </form>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Lists</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#">Create List</a></li>
+                            <li><a href="#">Public Lists</a></li>
+                            <li><a href="#">Private Lists</a></li>
+			    <li><a href="#">Show Lists</a></li>
+			    <li><a href="#">Watch List</a></li>
+			    <li><a href="#">Watched List</a></li>
+			    <li><a href="#">Favourite List</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+
+    <section class="profile-container">
+        <div class="container">
+            <h2 class="label">User Profile</h2>
+
+            <!-- Sign-In Form (Hidden by Default) -->
+            <div id="sign-in-form" class="form-container">
+                <h3>Sign In</h3>
+                <input type="email" id="email" placeholder="Enter your Email" required>
+                <input type="password" id="password" placeholder="Enter your Password" required>
+                <button id="sign-in-btn">Sign In</button>
+            </div>
+
+            <!-- Signed-In View (Hidden by Default) -->
+            <div id="user-info" class="hidden">
+                <h3>Welcome, <span id="user-email"></span></h3>
+                <button id="sign-out-btn">Sign Out</button>
+            </div>
+        </div>
+    </section>
+
+    <script defer src="profile.js"></script> <!-- JavaScript for Profile Page -->
+</body>
+</html>

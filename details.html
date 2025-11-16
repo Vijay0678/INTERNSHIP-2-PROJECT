@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - CineWorld</title>
+    <link rel="stylesheet" href="style1.css">
+    <script defer src="details.js"></script>
+</head>
+<body id="details-page">
+
+    <!-- Navigation Bar -->
+    <div class="menus">
+        <div class="container">
+            <nav>
+                <a href="index.html">
+                    <div class="logo"><h1>CineWorld</h1></div>
+                </a>
+                <form id="form" action="search.html">
+                    <input type="text" placeholder="Search..." id="search-input" name="query">    
+                </form>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Lists</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#">Create List</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">Favorites</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Movie Details Section -->
+    <section class="details-container">
+        <div class="movie-image">
+            <img id="movie-poster" src="" alt="Movie Poster">
+        </div>
+        <div class="movie-info">
+            <h2 id="movie-title"></h2>
+            <p id="movie-overview"></p>
+            <p><strong>Genres:</strong> <span id="movie-genres"></span></p>
+            <p><strong>Release Date:</strong> <span id="movie-release"></span></p>
+            <p><strong>Rating:</strong> ⭐ <span id="movie-rating"></span></p>
+
+            <h3>Cast</h3>
+            <ul id="movie-cast"></ul>
+            <h3>Crew</h3>
+            <ul id="movie-crew"></ul>
+            <h3>Available On:</h3>
+            <ul id="movie-ott"></ul>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <h3>Number of Times Watched:</h3>
+                <button id="decrease-watch-count">-</button>
+                <div id="times-watched" style="border: 1px solid black; padding: 5px 10px; min-width: 30px; text-align: center;">0</div>
+                <button id="increase-watch-count">+</button>
+            </div>
+
+            <button id="generateCardBtn">Generate Card</button>
+
+        </div>
+
+        <!-- Inline script only for card data transfer -->
+        <script>
+            document.getElementById("generate-card").addEventListener("click", () => {
+                // Collect all data needed for the card
+                const title = document.getElementById("movie-title").textContent;
+                const poster = document.getElementById("movie-poster").src;
+                const rating = document.getElementById("movie-rating").textContent;
+                const timesWatched = document.getElementById("times-watched").textContent;
+
+                // Assume cast and crew already available globally from details.js
+                const hero = getCastNameByRole("hero");
+                const heroine = getCastNameByRole("heroine");
+                const villain = getCastNameByRole("villain");
+                const leads = getMainLeads().join(", ");
+                const director = getDirectorName();
+
+                // Save all to localStorage
+                const cardData = {
+                    title,
+                    poster,
+                    rating,
+                    timesWatched,
+                    hero,
+                    heroine,
+                    villain,
+                    leads,
+                    director
+                };
+
+                localStorage.setItem("cardData", JSON.stringify(cardData));
+                window.location.href = "card.html";
+            });
+
+            // Reuse helper functions if not already in global scope
+            function getCastNameByRole(role) {
+                const lowerRole = role.toLowerCase();
+                return (window.cast || []).find(member => 
+                    member.known_for_department === "Acting" &&
+                    member.character &&
+                    member.character.toLowerCase().includes(lowerRole)
+                )?.name || "N/A";
+            }
+
+            function getMainLeads() {
+                return (window.cast || [])
+                    .filter(member => member.known_for_department === "Acting")
+                    .slice(0, 3)
+                    .map(actor => actor.name);
+            }
+
+            function getDirectorName() {
+                return (window.crew || []).find(member => member.job === "Director")?.name || "N/A";
+            }
+        </script>
+    </section>
+</body>
+</html>

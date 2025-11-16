@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineWorld</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="menus">
+        <div class="container">
+            <nav>
+                <a href="index.html">
+                    <div class="logo">
+                        <h1>CineWorld</h1>
+                    </div>
+                </a>
+                <form id="form"  action="search.html">
+                    <input type="text" placeholder="Search..." id="search-input" name="query">    
+                </form>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Lists</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#">Create List</a></li>
+                            <li><a href="#">Public Lists</a></li>
+                            <li><a href="#">Private Lists</a></li>
+			    <li><a href="#">Show Lists</a></li>
+			    <li><a href="#">Watch List</a></li>
+			    <li><a href="#">Watched List</a></li>
+			    <li><a href="#">Favourite List</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Slider Section -->
+    <section class="slider-section">
+        <!-- Background Image -->
+        <div class="background-image"></div>
+
+        <div class="slider-wrapper">
+            <div class="slider-content" id="slider">
+                <!-- Movie slides will be inserted dynamically by script1.js -->
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="arrow left-arrow" id="left">&#10094;</button>
+            <button class="arrow right-arrow" id="right">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Theatrical Releases Section -->
+    <section class="theatre-content" id="theatre">
+        <div class="container">
+            <h2 class="label">Latest Theatrical Releases</h2>
+            <div class="cards">
+                <!-- Movies will be dynamically inserted here by script2.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest OTT Releases Section -->
+<section class="ott-content" id="ott">
+    <div class="container">
+        <h2 class="label">Latest OTT Releases</h2>
+        <div class="ott-cards">
+            <!-- OTT Movies will be dynamically inserted here by script -->
+        </div>
+    </div>
+</section>
+
+
+    <!-- JavaScript Files -->
+    <script defer src="script1.js"></script> <!-- Handles Slider -->
+</body>
+</html>

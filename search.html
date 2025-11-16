@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - CineWorld</title>
+    <link rel="stylesheet" href="style1.css">
+    <script defer src="search.js"></script>
+</head>
+<div class="menus">
+        <div class="container">
+            <nav>
+                <a href="index.html">
+                    <div class="logo">
+                        <h1>CineWorld</h1>
+                    </div>
+                </a>
+                <form id="form"  action="search.html">
+                    <input type="text" placeholder="Search..." id="search-input" name="query">    
+                </form>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Lists</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#">Create List</a></li>
+                            <li><a href="#">Public Lists</a></li>
+                            <li><a href="#">Private Lists</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="series.html">Series</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <section class="search-content">
+        <div class="container">
+            <h2 class="label">Search Results</h2>
+            <div id="search-results" class="grid-container">
+                <!-- Search results will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+</body>
+</html>
